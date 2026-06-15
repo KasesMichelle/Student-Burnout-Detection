@@ -1,17 +1,24 @@
 const mysql = require("mysql2");
 
-const db = mysql.createConnection({
-  host: "localhost",
-  user: "root",
-  password: "",
-  database: "burnout_system"
+// Promise-based pool — lets routes use async/await with db.query(...)
+const pool = mysql.createPool({
+  host: process.env.DB_HOST || "localhost",
+  user: process.env.DB_USER || "root",
+  password: process.env.DB_PASSWORD || "",
+  database: process.env.DB_NAME || "burnout_system",
+  waitForConnections: true,
+  connectionLimit: 10,
 });
 
-db.connect((err) => {
+const db = pool.promise();
+
+// Quick connection check on startup
+pool.getConnection((err, connection) => {
   if (err) {
-    console.log("❌ Database connection failed:", err);
+    console.log("❌ Database connection failed:", err.message);
   } else {
     console.log("✅ Connected to MySQL database");
+    connection.release();
   }
 });
 

@@ -4,6 +4,10 @@ require("dotenv").config();
 
 const db = require("./config/db");
 
+const authRoutes = require("./routes/auth");
+const assessmentRoutes = require("./routes/assessment");
+const notificationRoutes = require("./routes/notifications");
+
 const app = express();
 
 app.use(cors());
@@ -12,6 +16,10 @@ app.use(express.json());
 app.get("/", (req, res) => {
   res.send("Burnout Detection System API is running 🚀");
 });
+
+app.use("/api/auth", authRoutes);
+app.use("/api/assessment", assessmentRoutes);
+app.use("/api/notifications", notificationRoutes);
 
 const PORT = process.env.PORT || 5000;
 
