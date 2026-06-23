@@ -7,20 +7,30 @@ function LoginPage() {
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
   const [success, setSuccess] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const handleLogin = async (e) => {
     e.preventDefault();
+    setLoading(true);
+    setMessage("");
+
     try {
       const res = await loginUser({ email, password });
       const data = await res.json();
       setMessage(data.message);
+
       if (res.ok) {
         setSuccess(true);
         localStorage.setItem("user", JSON.stringify(data.user));
         window.location.href = "/dashboard";
+      } else {
+        setSuccess(false);
       }
     } catch {
-      setMessage("Unable to connect to server. Please try again.");
+      setSuccess(false);
+      setMessage("Unable to connect to server. Make sure the backend is running.");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -48,12 +58,18 @@ function LoginPage() {
               required
             />
           </div>
-          <button type="submit" className="primary-btn">Sign in</button>
+          <button type="submit" className="primary-btn" disabled={loading}>
+            {loading ? "Signing in..." : "Sign in"}
+          </button>
         </form>
-        {message && <p className={`message ${success ? "success" : ""}`}>{message}</p>}
+        {message && (
+          <p className={`message ${success ? "success" : ""}`}>{message}</p>
+        )}
         <p style={{ marginTop: "16px", fontSize: "13px", textAlign: "center", color: "#6b7280" }}>
           Don't have an account?{" "}
-          <a href="/register" style={{ color: "#4f46e5", textDecoration: "none", fontWeight: "bold" }}>Sign up</a>
+          <a href="/register" style={{ color: "#4f46e5", textDecoration: "none", fontWeight: "bold" }}>
+            Sign up
+          </a>
         </p>
       </div>
     </div>
