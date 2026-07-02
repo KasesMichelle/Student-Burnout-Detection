@@ -32,3 +32,8 @@ export const submitAssessment = async (data) => {
     body: JSON.stringify(data)
   });
 };
+
+// GET ASSESSMENT HISTORY
+export const getAssessmentHistory = async (user_id) => {
+  return fetch(`${BASE_URL}/assessment/history/${user_id}`);
+};
