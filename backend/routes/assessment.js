@@ -1,3 +1,10 @@
+// REPLACES: backend/routes/assessment.js
+//
+// UPGRADE: stores every categorized recommendation row with its
+// category and title, and returns the full array to the frontend.
+// Requires database/upgrade_v2.sql to run first, since it adds
+// the category and title columns.
+
 const express = require("express");
 const db = require("../config/db");
 const requireAuth = require("../middleware/auth");
@@ -17,7 +24,7 @@ router.post("/submit", requireAuth, async (req, res) => {
   }
 
   try {
-    const { score, level, recommendation } = calculateBurnout({
+    const { score, level, recommendation, recommendations } = calculateBurnout({
       study_hours, sleep_hours, stress_level, workload, motivation_level,
     });
 
@@ -35,10 +42,14 @@ router.post("/submit", requireAuth, async (req, res) => {
       [assessmentId, study_hours, sleep_hours, stress_level, workload, motivation_level]
     );
 
-    await db.query(
-      "INSERT INTO recommendations (assessment_id, recommendation_text) VALUES (?, ?)",
-      [assessmentId, recommendation]
-    );
+    // store each targeted recommendation as its own row
+    for (const rec of recommendations) {
+      await db.query(
+        `INSERT INTO recommendations (assessment_id, category, title, recommendation_text)
+         VALUES (?, ?, ?, ?)`,
+        [assessmentId, rec.category, rec.title, rec.text]
+      );
+    }
 
     if (level === "Moderate" || level === "High") {
       await db.query(
@@ -51,7 +62,8 @@ router.post("/submit", requireAuth, async (req, res) => {
       assessment_id: assessmentId,
       burnout_score: score,
       burnout_level: level,
-      recommendation,
+      recommendation,        // combined text, keeps old code working
+      recommendations,       // array of { category, title, text }
     });
   } catch (err) {
     console.error(err);
@@ -96,14 +108,16 @@ router.get("/:id", requireAuth, async (req, res) => {
     );
 
     const [recs] = await db.query(
-      `SELECT recommendation_text FROM recommendations WHERE assessment_id = ?`,
+      `SELECT category, title, recommendation_text AS text
+       FROM recommendations WHERE assessment_id = ?`,
       [req.params.id]
     );
 
     res.json({
       assessment: assessments[0],
       responses: responses[0] || {},
-      recommendation: recs[0]?.recommendation_text || "",
+      recommendation: recs.map((r) => r.text).join(" "),
+      recommendations: recs,
     });
   } catch (err) {
     console.error(err);

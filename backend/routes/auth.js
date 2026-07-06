@@ -6,7 +6,6 @@ const requireAuth = require("../middleware/auth");
 
 const router = express.Router();
 
-// POST /api/auth/register
 router.post("/register", async (req, res) => {
   const { full_name, email, password } = req.body;
 
@@ -34,7 +33,6 @@ router.post("/register", async (req, res) => {
   }
 });
 
-// POST /api/auth/login
 router.post("/login", async (req, res) => {
   const { email, password } = req.body;
 
@@ -49,14 +47,7 @@ router.post("/login", async (req, res) => {
     }
 
     const user = rows[0];
-
-    // Support both bcrypt-hashed passwords and the plaintext sample data
-    let validPassword = false;
-    if (user.password.startsWith("$2")) {
-      validPassword = await bcrypt.compare(password, user.password);
-    } else {
-      validPassword = password === user.password;
-    }
+    const validPassword = await bcrypt.compare(password, user.password);
 
     if (!validPassword) {
       return res.status(401).json({ message: "Invalid email or password" });
@@ -88,15 +79,22 @@ router.post("/login", async (req, res) => {
   }
 });
 
-// POST /api/auth/logout
 router.post("/logout", requireAuth, async (req, res) => {
   try {
-    await db.query(
-      `UPDATE login_audit SET logout_time = NOW()
+    const [openSessions] = await db.query(
+      `SELECT log_id FROM login_audit
        WHERE user_id = ? AND logout_time IS NULL
        ORDER BY login_time DESC LIMIT 1`,
       [req.user.user_id]
     );
+
+    if (openSessions.length > 0) {
+      await db.query(
+        "UPDATE login_audit SET logout_time = NOW() WHERE log_id = ?",
+        [openSessions[0].log_id]
+      );
+    }
+
     res.json({ message: "Logged out" });
   } catch (err) {
     console.error(err);

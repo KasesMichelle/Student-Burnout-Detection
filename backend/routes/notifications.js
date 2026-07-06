@@ -4,7 +4,6 @@ const requireAuth = require("../middleware/auth");
 
 const router = express.Router();
 
-// GET /api/notifications
 router.get("/", requireAuth, async (req, res) => {
   try {
     const [rows] = await db.query(
@@ -19,7 +18,6 @@ router.get("/", requireAuth, async (req, res) => {
   }
 });
 
-// PATCH /api/notifications/:id/read
 router.patch("/:id/read", requireAuth, async (req, res) => {
   try {
     await db.query(

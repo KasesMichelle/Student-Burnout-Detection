@@ -1,3 +1,6 @@
+// REPLACES: burnout-frontend/src/components/Navbar.js
+// ADDED: Wellness and Counsellor links in the nav array.
+
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
@@ -19,7 +22,7 @@ export default function Navbar() {
         setUnread(count);
       })
       .catch(() => {});
-  }, [user, location.pathname]); // refresh count on page change
+  }, [user, location.pathname]);
 
   async function handleLogout() {
     try { await logoutUser(); } catch (_) {}
@@ -31,6 +34,8 @@ export default function Navbar() {
     { to: '/dashboard',  label: 'Dashboard' },
     { to: '/assessment', label: 'Assessment' },
     { to: '/history',    label: 'History' },
+    { to: '/wellness',   label: 'Wellness' },
+    { to: '/counsellor', label: 'Counsellor' },
   ];
 
   return (

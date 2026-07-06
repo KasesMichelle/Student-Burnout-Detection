@@ -1,0 +1,113 @@
+.counsellor-page {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+.counsellor-hero {
+  text-align: center;
+  margin-bottom: 36px;
+}
+.counsellor-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.counsellor-hero h1 {
+  font-size: 34px;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+.counsellor-sub {
+  color: var(--text-muted);
+  max-width: 520px;
+  margin: 0 auto;
+  font-size: 15px;
+}
+
+.counsellor-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.booking-card h3,
+.appts-card h3 {
+  font-size: 19px;
+  margin-bottom: 18px;
+}
+
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.slot-btn {
+  padding: 9px 0;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.slot-btn:hover { border-color: var(--accent); color: var(--accent); }
+.slot-btn.selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1A1206;
+}
+
+.appts-empty { font-size: 14px; color: var(--text-light); }
+
+.appt-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.appt-item:last-child { border-bottom: none; }
+
+.appt-counselor { font-weight: 600; font-size: 14.5px; color: var(--text-primary); }
+.appt-when     { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+.appt-reason   { font-size: 12.5px; color: var(--text-light); margin-top: 4px; font-style: italic; }
+
+.appt-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.appt-cancel {
+  background: none;
+  color: var(--danger);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 0;
+}
+.appt-cancel:hover { text-decoration: underline; }
+
+.crisis-strip {
+  margin-top: 26px;
+  background: var(--danger-soft);
+  border: 1px solid rgba(240,101,90,0.30);
+  border-radius: var(--radius-lg);
+  padding: 16px 22px;
+}
+.crisis-strip p {
+  font-size: 13.5px;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+@media (max-width: 800px) {
+  .counsellor-grid { grid-template-columns: 1fr; }
+  .slot-grid { grid-template-columns: repeat(3, 1fr); }
+}
