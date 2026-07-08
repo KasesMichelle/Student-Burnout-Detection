@@ -84,6 +84,24 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing:
 }
 .btn-ghost:hover { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
 
+.btn-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border: 1px solid rgba(240,101,90,0.35);
+  transition: background 0.15s, transform 0.1s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-danger:hover { background: var(--danger); color: #fff; }
+.btn-danger:active { transform: scale(0.98); }
+.btn-danger:disabled { opacity: 0.5; cursor: not-allowed; }
+
 /* ---------- cards ---------- */
 .card {
   background: var(--surface);

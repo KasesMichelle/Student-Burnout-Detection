@@ -1,6 +1,3 @@
-// REPLACES: burnout-frontend/src/App.js
-// ADDED: /wellness and /counsellor routes.
-
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
@@ -13,8 +10,11 @@ import { HistoryList, HistoryDetail } from './pages/History';
 import Notifications from './pages/Notifications';
 import Wellness     from './pages/Wellness';
 import Counsellor   from './pages/Counsellor';
+import Settings     from './pages/Settings';
+import AdminDashboard from './pages/AdminDashboard';
 
 import ProtectedRoute from './components/ProtectedRoute';
+import AdminRoute from './components/AdminRoute';
 
 export default function App() {
   return (
@@ -32,6 +32,11 @@ export default function App() {
             <Route path="/notifications" element={<Notifications />} />
             <Route path="/wellness"      element={<Wellness />} />
             <Route path="/counsellor"    element={<Counsellor />} />
+            <Route path="/settings"      element={<Settings />} />
+
+            <Route element={<AdminRoute />}>
+              <Route path="/admin" element={<AdminDashboard />} />
+            </Route>
           </Route>
 
           <Route path="*" element={<Navigate to="/dashboard" replace />} />

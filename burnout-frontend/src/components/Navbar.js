@@ -1,5 +1,5 @@
 // REPLACES: burnout-frontend/src/components/Navbar.js
-// ADDED: Wellness and Counsellor links in the nav array.
+// ADDED: Admin link shown only when user.role equals Admin.
 
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -37,6 +37,10 @@ export default function Navbar() {
     { to: '/wellness',   label: 'Wellness' },
     { to: '/counsellor', label: 'Counsellor' },
   ];
+
+  if (user?.role === 'Admin') {
+    nav.push({ to: '/admin', label: 'Admin' });
+  }
 
   return (
     <header className="navbar">
@@ -78,6 +82,9 @@ export default function Navbar() {
               <p className="dropdown-name">{user?.full_name}</p>
               <p className="dropdown-email">{user?.email}</p>
             </div>
+            <Link to="/settings" className="dropdown-item" onClick={() => setMenuOpen(false)}>
+              Account settings
+            </Link>
             <button className="dropdown-item logout" onClick={handleLogout}>
               Sign out
             </button>

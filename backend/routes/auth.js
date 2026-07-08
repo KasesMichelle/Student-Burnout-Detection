@@ -53,6 +53,12 @@ router.post("/login", async (req, res) => {
       return res.status(401).json({ message: "Invalid email or password" });
     }
 
+    if (user.status === "Inactive") {
+      return res.status(403).json({
+        message: "This account has been deactivated. Contact an administrator to reactivate it.",
+      });
+    }
+
     const token = jwt.sign(
       { user_id: user.user_id, role: user.role },
       process.env.JWT_SECRET,

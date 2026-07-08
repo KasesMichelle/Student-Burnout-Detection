@@ -1,10 +1,3 @@
-// REPLACES: backend/server.js
-//
-// FIX: the old server mounted AuthRoutes and AssessmentRoutes,
-// which lack JWT protection. The burnout-frontend calls the JWT
-// routes in auth.js, assessment.js and notifications.js instead.
-// This file mounts the correct set plus the new appointments route.
-
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
@@ -15,6 +8,8 @@ const authRoutes = require("./routes/auth");
 const assessmentRoutes = require("./routes/assessment");
 const notificationRoutes = require("./routes/notifications");
 const appointmentRoutes = require("./routes/appointments");
+const adminRoutes = require("./routes/admin");
+const accountRoutes = require("./routes/account");
 
 const app = express();
 
@@ -29,6 +24,8 @@ app.use("/api/auth", authRoutes);
 app.use("/api/assessment", assessmentRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/appointments", appointmentRoutes);
+app.use("/api/admin", adminRoutes);
+app.use("/api/account", accountRoutes);
 
 const PORT = process.env.PORT || 5000;
 
